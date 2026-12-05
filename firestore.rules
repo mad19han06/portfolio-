@@ -1,0 +1,312 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helper Primitives ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwnerAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'madhansudha2009@gmail.com';
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isSafeUrl(val, maxLen) {
+      return val is string
+        && val.size() <= maxLen
+        && (val.size() == 0
+          || val.matches('^https?://.*')
+          || val.matches('^/[a-zA-Z0-9_\\-./]+$')
+          || val.matches('^media:[a-zA-Z0-9_\\-]+$'));
+    }
+
+    function isBoundedStringList(arr, maxItems) {
+      return arr is list
+        && arr.size() <= maxItems
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 200));
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidPortfolioProfile(data) {
+      return data.keys().hasAll([
+          'name',
+          'initials',
+          'title',
+          'tagline',
+          'shortIntro',
+          'location',
+          'email',
+          'aboutText',
+          'educationSummary',
+          'objective',
+          'contactHeading',
+          'contactDescription'
+        ])
+        && data.keys().hasOnly([
+          'name',
+          'initials',
+          'title',
+          'tagline',
+          'shortIntro',
+          'location',
+          'email',
+          'linkedin',
+          'photoUrl',
+          'aboutText',
+          'educationSummary',
+          'objective',
+          'contactHeading',
+          'contactDescription',
+          'resumeUrl',
+          'languages',
+          'interests',
+          'updatedAt'
+        ])
+        && isBoundedString(data.name, 1, 100)
+        && isBoundedString(data.initials, 1, 6)
+        && isBoundedString(data.title, 1, 160)
+        && isBoundedString(data.tagline, 1, 250)
+        && isBoundedString(data.shortIntro, 1, 500)
+        && isBoundedString(data.location, 1, 120)
+        && isBoundedString(data.email, 3, 150)
+        && (!('linkedin' in data) || isSafeUrl(data.linkedin, 300))
+        && (!('photoUrl' in data) || isSafeUrl(data.photoUrl, 500))
+        && isBoundedString(data.aboutText, 1, 2500)
+        && isBoundedString(data.educationSummary, 1, 300)
+        && isBoundedString(data.objective, 1, 500)
+        && isBoundedString(data.contactHeading, 1, 120)
+        && isBoundedString(data.contactDescription, 1, 600)
+        && (!('resumeUrl' in data) || isSafeUrl(data.resumeUrl, 500))
+        && (!('languages' in data) || isBoundedStringList(data.languages, 15))
+        && (!('interests' in data) || isBoundedStringList(data.interests, 25))
+        && (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidSkillGroup(data) {
+      return data.keys().hasAll(['category', 'items', 'order'])
+        && data.keys().hasOnly(['category', 'subtitle', 'items', 'order'])
+        && isBoundedString(data.category, 1, 80)
+        && (!('subtitle' in data) || isBoundedString(data.subtitle, 0, 200))
+        && isBoundedStringList(data.items, 25)
+        && data.order is number
+        && data.order >= 0
+        && data.order <= 1000;
+    }
+
+    function isValidProjectItem(data) {
+      return data.keys().hasAll(['number', 'title', 'statusLabel', 'category', 'description', 'features', 'order'])
+        && data.keys().hasOnly([
+          'number',
+          'title',
+          'statusLabel',
+          'category',
+          'description',
+          'technologies',
+          'features',
+          'imageUrl',
+          'liveUrl',
+          'repoUrl',
+          'order'
+        ])
+        && isBoundedString(data.number, 1, 40)
+        && isBoundedString(data.title, 1, 150)
+        && isBoundedString(data.statusLabel, 1, 50)
+        && data.category in ['completed', 'concept']
+        && isBoundedString(data.description, 1, 1200)
+        && (!('technologies' in data) || isBoundedStringList(data.technologies, 20))
+        && isBoundedStringList(data.features, 20)
+        && (!('imageUrl' in data) || isSafeUrl(data.imageUrl, 500))
+        && (!('liveUrl' in data) || isSafeUrl(data.liveUrl, 300))
+        && (!('repoUrl' in data) || isSafeUrl(data.repoUrl, 300))
+        && data.order is number
+        && data.order >= 0
+        && data.order <= 1000;
+    }
+
+    function isValidEducationItem(data) {
+      return data.keys().hasAll(['degree', 'institution', 'location', 'status', 'order'])
+        && data.keys().hasOnly(['degree', 'institution', 'location', 'status', 'focus', 'order'])
+        && isBoundedString(data.degree, 1, 150)
+        && isBoundedString(data.institution, 1, 180)
+        && isBoundedString(data.location, 1, 120)
+        && isBoundedString(data.status, 1, 60)
+        && (!('focus' in data) || isBoundedString(data.focus, 0, 600))
+        && data.order is number
+        && data.order >= 0
+        && data.order <= 1000;
+    }
+
+    function isValidCertificateItem(data) {
+      return data.keys().hasAll(['issuer', 'title', 'order'])
+        && data.keys().hasOnly(['issuer', 'title', 'description', 'imageUrl', 'order'])
+        && isBoundedString(data.issuer, 1, 100)
+        && isBoundedString(data.title, 1, 150)
+        && (!('description' in data) || isBoundedString(data.description, 0, 500))
+        && (!('imageUrl' in data) || isSafeUrl(data.imageUrl, 500))
+        && data.order is number
+        && data.order >= 0
+        && data.order <= 1000;
+    }
+
+    function isValidMediaItem(data) {
+      return data.keys().hasAll(['dataUrl', 'mimeType', 'updatedAt'])
+        && data.keys().hasOnly(['dataUrl', 'mimeType', 'updatedAt'])
+        && data.mimeType in ['image/jpeg', 'image/webp', 'image/png']
+        && data.dataUrl is string
+        && data.dataUrl.size() >= 30
+        && data.dataUrl.size() <= 450000
+        && data.dataUrl.matches('^data:image/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$')
+        && data.updatedAt == request.time;
+    }
+
+    // --- Collection Rules ---
+    match /test/connection {
+      allow get: if true;
+    }
+
+    match /portfolio/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if true;
+      allow create: if isOwnerAdmin()
+        && isValidId(docId)
+        && isValidPortfolioProfile(incoming());
+      allow update: if isOwnerAdmin()
+        && isValidId(docId)
+        && isValidPortfolioProfile(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name',
+          'initials',
+          'title',
+          'tagline',
+          'shortIntro',
+          'location',
+          'email',
+          'linkedin',
+          'photoUrl',
+          'aboutText',
+          'educationSummary',
+          'objective',
+          'contactHeading',
+          'contactDescription',
+          'resumeUrl',
+          'languages',
+          'interests',
+          'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(docId);
+    }
+
+    match /skills/{skillId} {
+      allow get: if isValidId(skillId);
+      allow list: if true;
+      allow create: if isOwnerAdmin()
+        && isValidId(skillId)
+        && isValidSkillGroup(incoming());
+      allow update: if isOwnerAdmin()
+        && isValidId(skillId)
+        && isValidSkillGroup(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['category', 'subtitle', 'items', 'order']);
+      allow delete: if isOwnerAdmin() && isValidId(skillId);
+    }
+
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId);
+      allow list: if true;
+      allow create: if isOwnerAdmin()
+        && isValidId(projectId)
+        && isValidProjectItem(incoming());
+      allow update: if isOwnerAdmin()
+        && isValidId(projectId)
+        && isValidProjectItem(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'number',
+          'title',
+          'statusLabel',
+          'category',
+          'description',
+          'technologies',
+          'features',
+          'imageUrl',
+          'liveUrl',
+          'repoUrl',
+          'order'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(projectId);
+    }
+
+    match /education/{eduId} {
+      allow get: if isValidId(eduId);
+      allow list: if true;
+      allow create: if isOwnerAdmin()
+        && isValidId(eduId)
+        && isValidEducationItem(incoming());
+      allow update: if isOwnerAdmin()
+        && isValidId(eduId)
+        && isValidEducationItem(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'degree',
+          'institution',
+          'location',
+          'status',
+          'focus',
+          'order'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(eduId);
+    }
+
+    match /certificates/{certId} {
+      allow get: if isValidId(certId);
+      allow list: if true;
+      allow create: if isOwnerAdmin()
+        && isValidId(certId)
+        && isValidCertificateItem(incoming());
+      allow update: if isOwnerAdmin()
+        && isValidId(certId)
+        && isValidCertificateItem(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'issuer',
+          'title',
+          'description',
+          'imageUrl',
+          'order'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(certId);
+    }
+
+    match /media/{mediaId} {
+      allow get: if isValidId(mediaId);
+      allow list: if false;
+      allow create: if isOwnerAdmin()
+        && isValidId(mediaId)
+        && isValidMediaItem(incoming());
+      allow update: if isOwnerAdmin()
+        && isValidId(mediaId)
+        && isValidMediaItem(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'dataUrl',
+          'mimeType',
+          'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(mediaId);
+    }
+  }
+}

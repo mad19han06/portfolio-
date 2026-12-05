@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Madhan K – UI/UX Designer, Python &amp; Web Developer</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Madhan K, a B.Sc. Computer Science student specializing in UI/UX design, Python development, and responsive web applications."
+    />
+    <meta
+      name="keywords"
+      content="Madhan K, UI/UX Designer, Python Developer, Web Developer, Portfolio, Tamil Nadu, B.Sc. Computer Science"
+    />
+    <meta name="author" content="Madhan K" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Madhan K Portfolio" />
+    <meta property="og:title" content="Madhan K – UI/UX Designer, Python &amp; Web Developer" />
+    <meta
+      property="og:description"
+      content="Personal portfolio of Madhan K, a B.Sc. Computer Science student specializing in UI/UX design, Python development, and responsive web applications."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Madhan K – UI/UX Designer, Python &amp; Web Developer" />
+    <meta
+      name="twitter:description"
+      content="Personal portfolio of Madhan K, a B.Sc. Computer Science student specializing in UI/UX design, Python development, and responsive web applications."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Madhan K",
+        "jobTitle": "UI/UX Designer, Python Developer, Web Developer",
+        "email": "mailto:madhansudha2009@gmail.com",
+        "sameAs": [
+          "https://www.linkedin.com/in/madhan-k-167591329"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Tamil Nadu",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Jairam Arts and Science College"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Owner Mode Bar (Visible ONLY when signed in as madhansudha2009@gmail.com) -->
+    <div id="owner-bar" class="owner-bar" hidden>
+      <div class="container owner-bar-inner">
+        <div class="owner-bar-info">
+          <span class="owner-badge">Owner Control</span>
+          <span id="owner-bar-status" class="owner-status-text">Signed in as madhansudha2009@gmail.com</span>
+        </div>
+        <div class="owner-bar-actions">
+          <button type="button" id="owner-sync-btn" class="btn-small" hidden>
+            Save Defaults to Cloud
+          </button>
+          <button type="button" id="owner-edit-profile-btn" class="btn-small btn-small-primary">
+            Edit Profile &amp; Resume
+          </button>
+          <button type="button" id="owner-signout-btn" class="btn-small">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand-logo" aria-label="Madhan K Home">
+          <span id="brand-initials" class="brand-mark">MK</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#home" class="nav-link active" data-section="home">Home</a>
+          <a href="#about" class="nav-link" data-section="about">About</a>
+          <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+          <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+          <a href="#education" class="nav-link" data-section="education">Education</a>
+          <a href="#certificates" class="nav-link" data-section="certificates">Certificates</a>
+          <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary header-resume-btn js-resume-btn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download Resume</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="icon-btn mobile-only"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="Open navigation menu"
+          >
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" class="mobile-nav" hidden>
+        <nav aria-label="Mobile navigation" class="mobile-nav-links">
+          <a href="#home" class="mobile-nav-link" data-section="home">Home</a>
+          <a href="#about" class="mobile-nav-link" data-section="about">About</a>
+          <a href="#skills" class="mobile-nav-link" data-section="skills">Skills</a>
+          <a href="#projects" class="mobile-nav-link" data-section="projects">Projects</a>
+          <a href="#education" class="mobile-nav-link" data-section="education">Education</a>
+          <a href="#certificates" class="mobile-nav-link" data-section="certificates">Certificates</a>
+          <a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a>
+          <button type="button" class="btn btn-primary mobile-resume-btn js-resume-btn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download Resume</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section id="home" class="section hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="hero-meta">
+              <span class="meta-item">
+                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span id="hero-location">Tamil Nadu, India</span>
+              </span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span>B.Sc. Computer Science</span>
+            </div>
+
+            <h1 class="hero-title">
+              Hi, I'm <span id="hero-name" class="text-brand">Madhan K</span>
+            </h1>
+
+            <p id="hero-role" class="hero-role">
+              UI/UX Designer | Python Developer | Web Developer
+            </p>
+
+            <p id="hero-tagline" class="hero-tagline">
+              &ldquo;Creating creative, user-friendly and meaningful digital experiences.&rdquo;
+            </p>
+
+            <p id="hero-intro" class="hero-intro">
+              B.Sc. Computer Science student passionate about crafting intuitive interfaces,
+              reliable Python applications, and clean responsive websites.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#projects" class="btn btn-primary">
+                <span>View My Projects</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+
+              <button type="button" class="btn btn-outline js-resume-btn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download Resume</span>
+              </button>
+
+              <a href="#contact" class="btn btn-ghost">Contact Me</a>
+            </div>
+
+            <div class="hero-social-row">
+              <a
+                id="hero-linkedin"
+                href="https://www.linkedin.com/in/madhan-k-167591329"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+              >
+                <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect width="4" height="12" x="2" y="9"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                <span>LinkedIn Profile</span>
+              </a>
+
+              <a id="hero-email" href="mailto:madhansudha2009@gmail.com" class="social-link">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span id="hero-email-text">madhansudha2009@gmail.com</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="portrait-card">
+              <div class="portrait-frame">
+                <img
+                  id="profile-photo-img"
+                  src="/assets/aistudio/WhatsApp_Image_2026-12-05_at_9.59.29_AM_42792e12.jpeg"
+                  alt="Portrait of Madhan K"
+                  referrerpolicy="no-referrer"
+                />
+                <div id="profile-photo-fallback" class="portrait-fallback" hidden>
+                  <div class="fallback-avatar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                  </div>
+                  <p class="fallback-title">Profile Photo</p>
+                  <p class="fallback-sub">Madhan K</p>
+                </div>
+              </div>
+
+              <div class="portrait-footer">
+                <div class="portrait-info">
+                  <p id="portrait-name" class="portrait-name">Madhan K</p>
+                </div>
+                <div id="portrait-owner-actions" class="portrait-owner-actions" hidden>
+                  <input
+                    type="file"
+                    id="owner-photo-file-input"
+                    accept="image/*"
+                    hidden
+                    aria-label="Upload profile photo"
+                  />
+                  <button type="button" id="owner-upload-photo-btn" class="btn-small btn-small-primary">
+                    Upload Photo
+                  </button>
+                  <button type="button" id="owner-reset-photo-btn" class="btn-small">
+                    Default
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Me Section -->
+      <section id="about" class="section section-tinted">
+        <div class="container">
+          <div class="section-top-row">
+            <div class="section-header">
+              <p class="section-kicker">Introduction</p>
+              <h2 class="section-title">About Me</h2>
+            </div>
+            <div id="about-owner-actions" class="owner-inline-actions" hidden></div>
+          </div>
+
+          <div class="about-grid">
+            <div class="card about-main-card">
+              <h3 class="card-heading">Personal Introduction</h3>
+              <div id="about-paragraphs" class="about-paragraphs">
+                <p>
+                  Hello! I'm Madhan K, a B.Sc. Computer Science student at Jairam Arts and Science
+                  College, Tamil Nadu.
+                </p>
+                <p>
+                  I am passionate about technology, UI/UX design, Python programming, and web
+                  development.
+                </p>
+                <p>
+                  I enjoy learning new technologies and developing real-world projects that solve
+                  everyday problems.
+                </p>
+                <p>My goal is to become a skilled professional in the IT industry.</p>
+              </div>
+              <div class="about-cta">
+                <button type="button" class="btn btn-primary js-resume-btn">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Download Resume</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="about-side-stack">
+              <div class="card">
+                <div class="card-title-row">
+                  <span class="icon-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                      <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                    </svg>
+                  </span>
+                  <h3 class="card-heading">Education Summary</h3>
+                </div>
+                <div id="about-edu-summary" class="edu-summary">
+                  <p class="edu-degree">B.Sc. Computer Science</p>
+                  <p>Jairam Arts and Science College</p>
+                  <p class="muted-text">Tamil Nadu, India · Pursuing</p>
+                </div>
+              </div>
+
+              <div class="card card-grow">
+                <div class="card-title-row">
+                  <span class="icon-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <circle cx="12" cy="12" r="6"></circle>
+                      <circle cx="12" cy="12" r="2"></circle>
+                    </svg>
+                  </span>
+                  <h3 class="card-heading">Career Objective</h3>
+                </div>
+                <p id="about-objective" class="objective-text">
+                  To become a skilled IT professional, contribute to innovative projects, improve my
+                  technical knowledge, and build user-friendly digital solutions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-top-row">
+            <div class="section-header">
+              <p class="section-kicker">Capabilities</p>
+              <h2 class="section-title">Skills &amp; Technologies</h2>
+              <p class="section-subtitle">
+                Core design practices, programming languages, and development tools I work with across
+                academic and personal projects.
+              </p>
+            </div>
+            <div id="skills-owner-actions" class="owner-inline-actions" hidden></div>
+          </div>
+
+          <div id="skills-grid" class="skills-grid"></div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="section section-tinted">
+        <div class="container">
+          <div class="projects-top">
+            <div class="section-header">
+              <p class="section-kicker">Portfolio</p>
+              <h2 class="section-title">Projects &amp; Concepts</h2>
+              <p class="section-subtitle">
+                A selection of completed/built software systems and proposed digital product
+                concepts. Completed builds are clearly separated from concept designs.
+              </p>
+            </div>
+
+            <div class="projects-controls-wrap">
+              <div id="projects-owner-actions" class="owner-inline-actions" hidden></div>
+              <div id="projects-filter-tabs" class="filter-tabs" role="tablist" aria-label="Filter projects by status">
+                <button type="button" role="tab" class="filter-tab active" aria-selected="true" data-filter="all">
+                  All (4)
+                </button>
+                <button type="button" role="tab" class="filter-tab" aria-selected="false" data-filter="completed">
+                  Projects (2)
+                </button>
+                <button type="button" role="tab" class="filter-tab" aria-selected="false" data-filter="concept">
+                  Concepts (2)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="projects-grid" class="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- Education, Languages & Interests Section -->
+      <section id="education" class="section">
+        <div class="container education-grid">
+          <div class="edu-column">
+            <div class="section-top-row">
+              <div>
+                <p class="section-kicker">Academic Background</p>
+                <h2 class="section-title">Education</h2>
+              </div>
+              <div id="education-owner-actions" class="owner-inline-actions" hidden></div>
+            </div>
+
+            <div id="education-timeline" class="timeline"></div>
+          </div>
+
+          <div class="edu-side">
+            <div class="card card-soft">
+              <div class="card-title-row">
+                <span class="icon-badge icon-badge-white">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m5 8 6 6"></path>
+                    <path d="m4 14 6-6 2-3"></path>
+                    <path d="M2 5h12"></path>
+                    <path d="M7 2h1"></path>
+                    <path d="m22 22-5-10-5 10"></path>
+                    <path d="M14 18h6"></path>
+                  </svg>
+                </span>
+                <h3 class="card-heading">Languages</h3>
+              </div>
+
+              <ul id="languages-list" class="lang-list"></ul>
+            </div>
+
+            <div class="card card-soft card-grow">
+              <div class="card-title-row">
+                <span class="icon-badge icon-badge-white">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                  </svg>
+                </span>
+                <h3 class="card-heading">Interests</h3>
+              </div>
+
+              <ul id="interests-list" class="interest-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Certificates Section -->
+      <section id="certificates" class="section section-tinted">
+        <div class="container">
+          <div class="section-top-row">
+            <div class="section-header">
+              <p class="section-kicker">Credentials</p>
+              <h2 class="section-title">Certificates</h2>
+              <p class="section-subtitle">
+                Completed certifications in artificial intelligence, Python, and frontend web
+                fundamentals.
+              </p>
+            </div>
+            <div id="certificates-owner-actions" class="owner-inline-actions" hidden></div>
+          </div>
+
+          <div id="certificates-grid" class="certs-grid"></div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section">
+        <div class="container contact-grid">
+          <div class="contact-info">
+            <p class="section-kicker">Get in Touch</p>
+            <h2 id="contact-heading" class="section-title">Let's Connect!</h2>
+            <p id="contact-desc" class="contact-desc">
+              I'm interested in learning opportunities, internships, collaborations, and entry-level
+              opportunities in UI/UX Design and Python Development.
+            </p>
+
+            <div class="contact-cards">
+              <a id="contact-email-card" href="mailto:madhansudha2009@gmail.com" class="contact-card-link">
+                <span class="icon-badge icon-badge-white">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <div class="contact-card-text">
+                  <span class="contact-label">Email</span>
+                  <span id="contact-email-value" class="contact-value">madhansudha2009@gmail.com</span>
+                </div>
+              </a>
+
+              <a
+                id="contact-linkedin-card"
+                href="https://www.linkedin.com/in/madhan-k-167591329"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card-link"
+              >
+                <span class="icon-badge icon-badge-white">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect width="4" height="12" x="2" y="9"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </span>
+                <div class="contact-card-text">
+                  <span class="contact-label">LinkedIn</span>
+                  <span id="contact-linkedin-value" class="contact-value">linkedin.com/in/madhan-k-167591329</span>
+                </div>
+              </a>
+
+              <div class="contact-card-link">
+                <span class="icon-badge icon-badge-white">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <div class="contact-card-text">
+                  <span class="contact-label">Location</span>
+                  <span id="contact-location-value" class="contact-value">Tamil Nadu, India</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap">
+            <form id="contact-form" class="card contact-form" novalidate>
+              <h3 class="form-title">Send a Message</h3>
+              <p class="form-subtitle">
+                Fill in your details below and I'll respond as soon as possible.
+              </p>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="contact-name">Name</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    placeholder="Your full name"
+                    required
+                  />
+                  <p id="error-name" class="field-error" hidden></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-email">Email</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    required
+                  />
+                  <p id="error-email" class="field-error" hidden></p>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-subject">Subject</label>
+                <input
+                  id="contact-subject"
+                  name="subject"
+                  type="text"
+                  placeholder="Internship / UI/UX Design / Python opportunity"
+                  required
+                />
+                <p id="error-subject" class="field-error" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-message">Message</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="5"
+                  placeholder="Share details about your opportunity or project..."
+                  required
+                ></textarea>
+                <p id="error-message" class="field-error" hidden></p>
+              </div>
+
+              <div id="form-feedback" class="form-feedback" role="status" hidden></div>
+
+              <button type="submit" id="contact-submit-btn" class="btn btn-primary submit-btn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                <span>Send Message</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <div>
+          <p id="footer-name" class="footer-name">Madhan K</p>
+          <p id="footer-role" class="footer-role">UI/UX Designer | Python Developer</p>
+        </div>
+
+        <div class="footer-links">
+          <a id="footer-email" href="mailto:madhansudha2009@gmail.com" class="footer-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Email</span>
+          </a>
+          <a
+            id="footer-linkedin"
+            href="https://www.linkedin.com/in/madhan-k-167591329"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect width="4" height="12" x="2" y="9"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <div class="footer-bottom-inner">
+          <p>Copyright &copy; 2026 <span id="footer-copyright-name">Madhan K</span>. All rights reserved.</p>
+          <button type="button" id="owner-access-btn" class="owner-login-link">
+            Owner Login
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" hidden>
+      <div class="modal-dialog modal-lg">
+        <div class="modal-header">
+          <div>
+            <p id="project-modal-meta" class="modal-meta"></p>
+            <h3 id="project-modal-title" class="modal-title"></h3>
+          </div>
+          <button type="button" class="icon-btn js-close-modal" aria-label="Close project details">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="project-modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Certificate Image Preview Modal -->
+    <div id="cert-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+      <div class="modal-dialog modal-lg">
+        <div class="modal-header">
+          <h3 id="cert-modal-title" class="modal-title"></h3>
+          <button type="button" class="icon-btn js-close-modal" aria-label="Close certificate preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="cert-preview-wrap">
+          <img id="cert-modal-img" src="" alt="" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Read-Only Resume PDF Modal (Visitors cannot modify anything) -->
+    <div id="resume-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+      <div class="modal-dialog modal-md">
+        <div class="modal-header">
+          <div>
+            <h3 id="resume-modal-title" class="modal-title">Resume PDF</h3>
+            <p class="modal-meta">Portfolio Document</p>
+          </div>
+          <button type="button" class="icon-btn js-close-modal" aria-label="Close resume dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="resume-modal-body">
+          <p id="resume-modal-message">
+            A downloadable resume PDF has not been linked yet. You can reach out directly using
+            the contact section or email below to request a copy.
+          </p>
+        </div>
+
+        <div class="modal-footer">
+          <a href="#contact" class="btn btn-primary js-close-modal">Contact Madhan K</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Owner Sign-In Modal -->
+    <div id="admin-auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-auth-title" hidden>
+      <div class="modal-dialog modal-md">
+        <div class="modal-header">
+          <div>
+            <h3 id="admin-auth-title" class="modal-title">Owner Control Login</h3>
+            <p class="modal-meta">Verified owner access only</p>
+          </div>
+          <button type="button" class="icon-btn js-close-modal" aria-label="Close login modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="resume-modal-body">
+          <p>
+            Sign in with your Google account (<strong>madhansudha2009@gmail.com</strong>) to add,
+            edit, or delete projects, skills, certificates, education, and profile details.
+          </p>
+          <p class="muted-text">
+            Anyone else you share this website link with can only view the site and cannot modify
+            any content.
+          </p>
+          <p id="admin-auth-error" class="field-error" hidden></p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="google-signin-btn" class="btn btn-primary">
+            Sign in with Google
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Owner CRUD Editor Modal -->
+    <div id="admin-editor-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-editor-title" hidden>
+      <div class="modal-dialog modal-lg">
+        <div class="modal-header">
+          <div>
+            <p id="admin-editor-subtitle" class="modal-meta">Owner Edit Mode</p>
+            <h3 id="admin-editor-title" class="modal-title">Edit Content</h3>
+          </div>
+          <button type="button" class="icon-btn js-close-modal" aria-label="Close editor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <form id="admin-editor-form" class="admin-editor-form" novalidate>
+          <div id="admin-editor-fields" class="admin-editor-fields"></div>
+          <p id="admin-editor-error" class="field-error" hidden></p>
+          <div class="modal-footer admin-modal-footer">
+            <button type="button" class="btn btn-outline js-close-modal">Cancel</button>
+            <button type="submit" id="admin-editor-save-btn" class="btn btn-primary">
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

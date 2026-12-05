@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "PortfolioProfile": {
+      "title": "PortfolioProfile",
+      "description": "Public portfolio profile, about details, career objective, contact metadata, languages, interests, and resume link.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 6 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "tagline": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "shortIntro": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "linkedin": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "photoUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "aboutText": { "type": "string", "minLength": 1, "maxLength": 2500 },
+        "educationSummary": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "objective": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "contactHeading": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "contactDescription": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "resumeUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "languages": { "type": "array", "description": "Spoken languages with proficiency notes" },
+        "interests": { "type": "array", "description": "Personal and professional interests" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "initials",
+        "title",
+        "tagline",
+        "shortIntro",
+        "location",
+        "email",
+        "aboutText",
+        "educationSummary",
+        "objective",
+        "contactHeading",
+        "contactDescription"
+      ]
+    },
+    "SkillGroup": {
+      "title": "SkillGroup",
+      "description": "A skill category card containing a list of skills.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subtitle": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "items": { "type": "array", "description": "Skill names in this category" },
+        "order": { "type": "number" }
+      },
+      "required": ["category", "items", "order"]
+    },
+    "ProjectItem": {
+      "title": "ProjectItem",
+      "description": "A completed project or proposed concept displayed in the portfolio.",
+      "type": "object",
+      "properties": {
+        "number": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "statusLabel": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "category": { "type": "string", "enum": ["completed", "concept"] },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "technologies": { "type": "array", "description": "Technologies used" },
+        "features": { "type": "array", "description": "Key features" },
+        "imageUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "liveUrl": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "repoUrl": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "order": { "type": "number" }
+      },
+      "required": ["number", "title", "statusLabel", "category", "description", "features", "order"]
+    },
+    "EducationItem": {
+      "title": "EducationItem",
+      "description": "An education entry in the academic timeline.",
+      "type": "object",
+      "properties": {
+        "degree": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "institution": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "focus": { "type": "string", "minLength": 0, "maxLength": 600 },
+        "order": { "type": "number" }
+      },
+      "required": ["degree", "institution", "location", "status", "order"]
+    },
+    "CertificateItem": {
+      "title": "CertificateItem",
+      "description": "A certificate credential with optional image URL.",
+      "type": "object",
+      "properties": {
+        "issuer": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "description": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "imageUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "order": { "type": "number" }
+      },
+      "required": ["issuer", "title", "order"]
+    },
+    "MediaItem": {
+      "title": "MediaItem",
+      "description": "Compressed image asset uploaded by the portfolio owner for profile, certificate, or project display.",
+      "type": "object",
+      "properties": {
+        "dataUrl": { "type": "string", "minLength": 30, "maxLength": 450000 },
+        "mimeType": { "type": "string", "enum": ["image/jpeg", "image/webp", "image/png"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dataUrl", "mimeType", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/portfolio/{docId}": {
+      "schema": { "$ref": "#/entities/PortfolioProfile" },
+      "description": "Stores the main portfolio profile document at /portfolio/profile."
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/SkillGroup" },
+      "description": "Stores skill group cards."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectItem" },
+      "description": "Stores portfolio projects and concepts."
+    },
+    "/education/{eduId}": {
+      "schema": { "$ref": "#/entities/EducationItem" },
+      "description": "Stores education timeline entries."
+    },
+    "/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/CertificateItem" },
+      "description": "Stores certification cards."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaItem" },
+      "description": "Stores owner-uploaded compressed image assets referenced by media:{mediaId}."
+    }
+  }
+}
